@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>QuickBite Kiosk</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* =========================================================
+       1. DESIGN TOKENS
+       ========================================================= */
+    :root {
+      --red:         #C0392B;   /* shu-iro (vermilion) */
+      --red-dark:    #8E2418;   /* deep beni */
+      --blue1:       #26355B;   /* ai-iro (indigo) */
+      --blue2:       #141C36;   /* kon (deep navy) */
+      --ink:         #1C1A17;   /* sumi (ink) */
+      --cream:       #F5EEDD;   /* washi (rice paper) */
+      --gold:        #B8975A;   /* kin (muted gold) */
+      --washi-light: #FCF8EE;
+      --line:        #E2D6BA;
+      --matsuba:     #4F6F52;   /* pine green */
+      --sakura:      #E8B4B8;
+    }
+
+
+    /* =========================================================
+       2. BASE / RESET
+       ========================================================= */
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      height: 100%;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      -ms-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif JP', 'Avenir Next',
+                   -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #14110e;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(184, 151, 90, .10), transparent 60%),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, .015) 0 1px, transparent 1px 7px);
+      overscroll-behavior: none;
+      -webkit-font-smoothing: antialiased;
+      touch-action: manipulation;
+    }
+
+
+    /* =========================================================
+       3. DEVICE FRAME & SCREEN
+       ========================================================= */
+    .kiosk-frame {
+      width: 390px;
+      max-width: 100vw;
+      height: 844px;
+      max-height: 96vh;
+      max-height: 96dvh;
+      background: #0b0907;
+      border-radius: 0;
+      padding: 14px 10px;
+      box-shadow:
+        0 0 0 2px #3a2f20,
+        0 0 0 3px rgba(184, 151, 90, .55),
+        0 30px 60px rgba(0, 0, 0, .6);
+      position: relative;
+    }
+
+    .kiosk-screen {
+      width: 100%;
+      height: 100%;
+      background-color: var(--cream);
+      /* washi paper fibres */
+      background-image:
+        radial-gradient(circle at 20% 30%, rgba(184, 151, 90, .06) 0 1px, transparent 2px),
+        radial-gradient(circle at 70% 60%, rgba(120, 90, 40, .05) 0 1px, transparent 2px),
+        repeating-linear-gradient(0deg, rgba(120, 90, 40, .025) 0 1px, transparent 1px 5px);
+      background-size: 23px 23px, 31px 31px, auto;
+      border-radius: 0;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+
+    /* =========================================================
+       4. PAGE LAYOUT (sidebar + scrolling content)
+       ========================================================= */
+    .body-layout {
+      display: flex;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+
+    .scroll-area {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding-bottom: 160px;
+    }
+
+    .scroll-area::-webkit-scrollbar {
+      width: 0;
+    }
+
+
+    /* =========================================================
+       5. SIDEBAR / CATEGORY TABS
+       ========================================================= */
+    .sidebar {
+      flex: 0 0 76px;
+      background: var(--washi-light);
+      border-right: 3px double var(--gold);
+      padding: 10px 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow-y: auto;
+    }
+
+    .sidebar::-webkit-scrollbar {
+      width: 0;
+    }
+
+    .tab-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 10px 2px;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      color: #6b6354;
+      line-height: 1.1;
+      text-align: center;
+      transition: background .15s, color .15s, border-color .15s;
+    }
+
+    .tab-btn.active {
+      background: var(--red);
+      color: #FCF3DF;
+      border-color: var(--gold);
+      box-shadow:
+        inset 0 0 0 2px var(--red),
+        inset 0 0 0 3px rgba(252, 243, 223, .55);
+    }
+
+    .tab-emoji {
+      font-size: 19px;
+    }
+
+
+    /* =========================================================
+       7. PRODUCT GRID & CARDS
+       ========================================================= */
+    .section-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink);
+      margin: 14px 12px 2px;
+      padding: 0 0 0 9px;
+      border-left: 3px solid var(--red);
+      letter-spacing: .12em;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      padding: 12px;
+    }
+
+    .product-card {
+      background: var(--washi-light);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--red);
+      border-radius: 3px;
+      padding: 7px 7px 9px;
+      box-shadow: 0 2px 6px rgba(70, 50, 10, .08);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .product-img-wrap {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 2px;
+      overflow: hidden;
+      background: #eee4cc;
+      border: 1px solid var(--line);
+      outline: 1px solid rgba(184, 151, 90, .45);
+      outline-offset: 2px;
+    }
+
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .add-fab {
+      position: absolute;
+      bottom: 5px;
+      right: 9px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--red);
+      color: #FCF3DF;
+      border: 1px solid #FCF3DF;
+      font-weight: 800;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow:
+        0 0 0 2px var(--red),
+        0 2px 5px rgba(0, 0, 0, .25);
+      line-height: 0;
+    }
+
+    .add-fab:active {
+      transform: scale(.9);
+    }
+
+    .musubi-card > div:nth-last-child(2) {
+      min-height: 32px;
+      padding-top: 6px;
+      display: flex;
+      align-items: center;
+    }
+
+    .musubi-card .add-fab {
+      bottom: 9px;
+    }
+
+
+    /* =========================================================
+       8. STICKY BOTTOM BAR
+       ========================================================= */
+    .sticky-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--washi-light);
+      border-top: 3px double var(--gold);
+      border-radius: 0;
+      padding: 10px 12px calc(14px + env(safe-area-inset-bottom, 0px));
+      padding-left: calc(12px + env(safe-area-inset-left, 0px));
+      padding-right: calc(12px + env(safe-area-inset-right, 0px));
+      box-shadow: 0 -8px 20px rgba(40, 25, 5, .10);
+      z-index: 30;
+    }
+
+    .cart-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #F5EEDD;
+      border: 1px solid var(--gold);
+      box-shadow: 0 0 0 2px var(--ink);
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pay-btn {
+      background: var(--red);
+      color: #FCF3DF;
+      border: 1px solid var(--gold);
+      border-radius: 4px !important;
+      letter-spacing: .06em;
+      box-shadow:
+        inset 0 0 0 2px var(--red),
+        inset 0 0 0 3px rgba(252, 243, 223, .5);
+    }
+
+    .pay-btn:active {
+      background: var(--red-dark);
+    }
+
+
+    /* =========================================================
+       9. CART DRAWER
+       ========================================================= */
+    .drawer {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      background: rgba(12, 9, 6, .55);
+      z-index: 40;
+      display: flex;
+      align-items: flex-end;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .25s ease;
+    }
+
+    .drawer.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer-sheet {
+      background: var(--cream);
+      width: 100%;
+      max-height: 88%;
+      border-radius: 8px 8px 0 0;
+      border-top: 3px double var(--gold);
+      display: flex;
+      flex-direction: column;
+      transform: translateY(100%);
+      transition: transform .3s cubic-bezier(.22, .9, .36, 1);
+    }
+
+    .drawer.open .drawer-sheet {
+      transform: translateY(0);
+    }
+
+    .drawer-handle {
+      width: 40px;
+      height: 4px;
+      background: var(--gold);
+      border-radius: 99px;
+      margin: 10px auto 2px;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 3px;
+      background: #EDE3CB;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qty-btn:active {
+      background: #dccfae;
+    }
+
+    .pay-option {
+      border: 1px solid var(--gold);
+      border-radius: 4px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 13.5px;
+      letter-spacing: .04em;
+      color: var(--ink);
+      background: var(--washi-light);
+      box-shadow:
+        inset 0 0 0 3px var(--washi-light),
+        inset 0 0 0 4px var(--line);
+    }
+
+    .pay-option:active {
+      background: #f3ead4;
+    }
+
+
+    /* =========================================================
+       10. ORDER CONFIRMATION
+       ========================================================= */
+    .confirm-screen {
+      position: absolute;
+      inset: 0;
+      background-color: var(--ink);
+      background-image:
+        radial-gradient(circle at 50% 100%,
+          transparent 0 22%,
+          rgba(184, 151, 90, .10) 23% 25%,
+          transparent 26% 38%,
+          rgba(184, 151, 90, .10) 39% 41%,
+          transparent 42% 54%,
+          rgba(184, 151, 90, .10) 55% 57%,
+          transparent 58% 70%,
+          rgba(184, 151, 90, .10) 71% 73%,
+          transparent 74%),
+        radial-gradient(circle at 50% 100%,
+          transparent 0 22%,
+          rgba(184, 151, 90, .10) 23% 25%,
+          transparent 26% 38%,
+          rgba(184, 151, 90, .10) 39% 41%,
+          transparent 42% 54%,
+          rgba(184, 151, 90, .10) 55% 57%,
+          transparent 58% 70%,
+          rgba(184, 151, 90, .10) 71% 73%,
+          transparent 74%);
+      background-size: 44px 22px;
+      background-position: 0 0, 22px 11px;
+      color: #FCF3DF;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .3s;
+    }
+
+    .confirm-screen.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .confirm-screen #newOrderBtn {
+      border-radius: 4px;
+      background: var(--cream);
+      border: 1px solid var(--gold);
+      letter-spacing: .06em;
+    }
+
+    .check-circle {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: var(--matsuba);
+      border: 2px solid var(--gold);
+      box-shadow:
+        0 0 0 5px var(--matsuba),
+        0 0 0 6px var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 42px;
+    }
+
+
+    /* =========================================================
+       11. SHARED INTERACTIVE ELEMENTS
+       ========================================================= */
+    .add-fab,
+    .tab-btn,
+    .qty-btn,
+    .pay-option,
+    .pay-btn,
+    #closeDrawer,
+    #newOrderBtn {
+      -webkit-user-select: none;
+      user-select: none;
+      touch-action: manipulation;
+      cursor: pointer;
+    }
+
+
+    /* =========================================================
+       12. RESPONSIVE (phones: full-bleed screen)
+       ========================================================= */
+    @media (max-width: 430px) {
+      .kiosk-frame {
+        width: 100vw;
+        height: 100vh;
+        height: 100dvh;
+        max-height: 100vh;
+        max-height: 100dvh;
+        border-radius: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+
+      .kiosk-screen {
+        border-radius: 0;
+      }
+    }
+  </style>
+</head>
+
+
+<body class="flex items-center justify-center min-h-screen">
+
+  <div class="kiosk-frame">
+    <div class="kiosk-screen" id="screen">
+
+      <div class="body-layout">
+
+        <!-- Sidebar -->
+        <nav class="sidebar" id="sidebar">
+          <div class="tab-btn active" data-cat="buldak"><span class="tab-emoji">🍜</span>Buldak x Ramen</div>
+          <div class="tab-btn" data-cat="musubi"><span class="tab-emoji">🍙</span>Musubi</div>
+          <div class="tab-btn" data-cat="drinks"><span class="tab-emoji">🥤</span>Drinks</div>
+        </nav>
+
+        <!-- Scrollable main -->
+        <div class="scroll-area" id="scrollArea">
+
+          <!-- Menu section -->
+          <div class="section-label" id="sectionLabel">Buldak x Ramen</div>
+          <div class="product-grid" id="productGrid"></div>
+
+        </div>
+      </div>
+
+      <!-- Sticky bottom bar -->
+      <div class="sticky-bar flex items-center gap-3">
+        <div class="cart-badge" id="cartCount">0</div>
+
+        <div class="flex-1 min-w-0">
+          <div class="text-[10px] text-[#8a8068] font-bold leading-none">TOTAL</div>
+          <div class="text-[15px] font-extrabold text-[var(--ink)]" id="cartTotal">₱0.00</div>
+        </div>
+
+        <button id="reviewBtn" class="pay-btn font-extrabold text-[13.5px] px-5 py-3 rounded-2xl">Review &amp; Pay</button>
+      </div>
+
+      <!-- Cart Drawer -->
+      <div class="drawer" id="drawer">
+        <div class="drawer-sheet">
+          <div class="drawer-handle"></div>
+
+          <div class="flex items-center justify-between px-5 pt-1 pb-3">
+            <h2 class="font-extrabold text-[17px] text-[var(--ink)]">Your Order</h2>
+            <button id="closeDrawer" class="text-[#8a8068] text-[22px] leading-none">✕</button>
+          </div>
+
+          <div class="overflow-y-auto px-5" id="cartItems" style="max-height:38vh;"></div>
+
+          <div class="px-5 pt-3 border-t border-[#eee2cf] mt-2">
+            <div class="flex justify-between text-[13px] text-[#6b6354] font-semibold mb-1">
+              <span>Subtotal</span><span id="subtotalVal">₱0.00</span>
+            </div>
+            <div class="flex justify-between text-[13px] text-[#6b6354] font-semibold mb-2">
+              <span>Tax (8%)</span><span id="taxVal">₱0.00</span>
+            </div>
+            <div class="flex justify-between text-[17px] font-extrabold text-[var(--ink)] mb-4">
+              <span>Grand Total</span><span id="grandVal">₱0.00</span>
+            </div>
+
+            <div class="flex flex-col gap-2 pb-5">
+              <button class="pay-option" id="payCard">💳 &nbsp;Card / Contactless</button>
+              <button class="pay-option" id="payCash">💵 &nbsp;Cash at Counter</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Confirmation -->
+      <div class="confirm-screen" id="confirmScreen">
+        <div class="check-circle">✓</div>
+        <div class="text-[20px] font-extrabold">Order Confirmed!</div>
+        <div class="text-white/70 text-[13px]">Order #<span id="orderNo">1042</span> · Please pick up at the counter</div>
+        <button id="newOrderBtn" class="mt-4 bg-white text-[var(--ink)] font-extrabold text-[13px] px-6 py-3 rounded-full">Start New Order</button>
+      </div>
+
+    </div>
+  </div>
+
+
+  <script>
+    (function () {
+
+      /* ---------------------------------------------------------
+         DATA
+         --------------------------------------------------------- */
+      const CATS = {
+        buldak:  { label: "Buldak x Ramen", items: [2, 3, 4, 14, 15, 16] },
+        musubi:  { label: "Musubi",         items: [5, 6] },
+        drinks:  { label: "Drinks",         items: [10, 11, 12, 13] }
+      };
+
+      const CATALOG = {
+        2:  { name: "Cheezy Buldak Pink",         desc: "egg, seaweeds, & sesame seeds",      price: 145, cat: "BULDAK" },
+        3:  { name: "Cheezy Buldak Yellow",            desc: "egg, seaweeds, & sesame seeds",        price: 155, cat: "BULDAK" },
+        4:  { name: "Cheezy Buldak Black",           desc: "egg, seaweeds, & sesame seeds",   price: 130, cat: "BULDAK" },
+        5:  { name: "Classic Spam Musubi",            price: 45, cat: "MUSUBI" },
+        6:  { name: "Spam + Egg Musubi",                 price: 55, cat: "MUSUBI" },
+        10: { name: "COKE", desc: "MISMO",        price: 25, cat: "Drinks" },
+        11: { name: "ROYAL",   desc: "MISMO",       price: 25, cat: "Drinks" },
+        12: { name: "SPRITE",           desc: "MISMO",      price: 25, cat: "Drinks" },
+        13: { name: "WATER",         desc: "500 mL",         price: 20, cat: "WATER" },
+        14: { name: "Cheezy Buldak Pink",            desc: "REGULAR",         price: 130, cat: "BULDAK" },
+        15: { name: "Cheezy Buldak Yellow",           desc: "REGULAR",      price: 140, cat: "BULDAK" },
+        16: { name: "Cheezy Buldak Black",             desc: "REGULAR",     price: 115, cat: "BULDAK" }
+      };
+
+
+      /* ---------------------------------------------------------
+         STATE & ELEMENT REFERENCES
+         --------------------------------------------------------- */
+      let activeCat = "buldak";
+      let cart = {}; // id -> qty
+
+      const grid         = document.getElementById('productGrid');
+      const sectionLabel = document.getElementById('sectionLabel');
+      const sidebar      = document.getElementById('sidebar');
+      const drawer       = document.getElementById('drawer');
+
+
+      /* ---------------------------------------------------------
+         HELPERS
+         --------------------------------------------------------- */
+      function money(n) {
+        return "₱" + n.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function cartEntries() {
+        return Object.keys(cart)
+          .filter(id => cart[id] > 0)
+          .map(id => ({ id, qty: cart[id], item: CATALOG[id] }));
+      }
+
+      function totals() {
+        const entries  = cartEntries();
+        const count    = entries.reduce((s, e) => s + e.qty, 0);
+        const subtotal = entries.reduce((s, e) => s + e.qty * e.item.price, 0);
+        const tax      = subtotal * 0.08;
+        const grand    = subtotal + tax;
+        return { count, subtotal, tax, grand };
+      }
+
+
+      /* ---------------------------------------------------------
+         RENDERING
+         --------------------------------------------------------- */
+      function renderGrid(cat) {
+        sectionLabel.textContent = CATS[cat].label;
+        const ids = CATS[cat].items;
+        grid.innerHTML = "";
+
+        if (ids.length === 0) {
+          grid.innerHTML = `<div class="col-span-3 text-center text-[#8a8068] text-[13px] py-10">No items in this category yet.</div>`;
+          return;
+        }
+
+        ids.forEach(id => {
+          const item = CATALOG[id];
+          const card = document.createElement('div');
+          card.className = item.cat === "MUSUBI" ? "product-card musubi-card" : "product-card";
+          card.innerHTML = `
+            <div class="product-img-wrap">
+              <img src="./${id}.jpg" alt="${item.name}">
+            </div>
+            <div class="text-[11px] font-extrabold text-[var(--ink)] leading-tight mt-1.5 line-clamp-2">${item.name}</div>
+            ${item.desc ? `<div class="text-[9.5px] text-[#8a8068] leading-snug mt-0.5 mb-1">${item.desc}</div>` : ''}
+            <div class="text-[12px] font-extrabold text-[var(--ink)] mt-auto">${money(item.price)}</div>
+            <div class="add-fab" data-add="${id}">+</div>
+          `;
+          grid.appendChild(card);
+        });
+      }
+
+      function renderCartItems() {
+        const wrap = document.getElementById('cartItems');
+        const entries = cartEntries();
+
+        if (entries.length === 0) {
+          wrap.innerHTML = `<div class="text-center text-[#8a8068] text-[13px] py-8">Your cart is empty.</div>`;
+          return;
+        }
+
+        wrap.innerHTML = entries.map(e => `
+          <div class="flex items-center gap-3 py-2.5 border-b border-[#f0e8d6]">
+            <div class="w-12 h-12 rounded-xl overflow-hidden flex-shrink-0 bg-[#f1ebdc]">
+              <img src="./${e.id}.jpg" class="w-full h-full object-cover">
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="text-[12.5px] font-extrabold text-[var(--ink)] leading-tight">${e.item.name}</div>
+              <div class="text-[11.5px] text-[#8a8068] font-semibold">${money(e.item.price)}</div>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="qty-btn" data-dec="${e.id}">−</div>
+              <div class="text-[13px] font-extrabold w-4 text-center">${e.qty}</div>
+              <div class="qty-btn" data-inc="${e.id}">+</div>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      function updateCartUI() {
+        const { count, subtotal, tax, grand } = totals();
+        document.getElementById('cartCount').textContent   = count;
+        document.getElementById('cartTotal').textContent   = money(grand);
+        document.getElementById('subtotalVal').textContent = money(subtotal);
+        document.getElementById('taxVal').textContent      = money(tax);
+        document.getElementById('grandVal').textContent    = money(grand);
+        renderCartItems();
+      }
+
+
+      /* ---------------------------------------------------------
+         CART ACTIONS
+         --------------------------------------------------------- */
+      function addToCart(id, name) {
+        cart[id] = (cart[id] || 0) + 1;
+        updateCartUI();
+      }
+
+      function completeOrder() {
+        drawer.classList.remove('open');
+        document.getElementById('orderNo').textContent = Math.floor(1000 + Math.random() * 9000);
+        document.getElementById('confirmScreen').classList.add('show');
+      }
+
+
+      /* ---------------------------------------------------------
+         EVENT LISTENERS
+         --------------------------------------------------------- */
+
+      // Category tabs
+      sidebar.addEventListener('click', e => {
+        const btn = e.target.closest('.tab-btn');
+        if (!btn) return;
+        sidebar.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCat = btn.dataset.cat;
+        renderGrid(activeCat);
+        document.getElementById('scrollArea').scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // Add to cart (product grid)
+      grid.addEventListener('click', e => {
+        const fab = e.target.closest('[data-add]');
+        if (!fab) return;
+        const id = fab.dataset.add;
+        addToCart(id);
+      });
+
+      // Quantity buttons (cart drawer)
+      document.getElementById('cartItems').addEventListener('click', e => {
+        const inc = e.target.closest('[data-inc]');
+        const dec = e.target.closest('[data-dec]');
+        if (inc) {
+          cart[inc.dataset.inc]++;
+          updateCartUI();
+        }
+        if (dec) {
+          const id = dec.dataset.dec;
+          cart[id] = Math.max(0, cart[id] - 1);
+          updateCartUI();
+        }
+      });
+
+      // Drawer open / close
+      document.getElementById('reviewBtn').addEventListener('click', () => {
+        drawer.classList.add('open');
+      });
+      document.getElementById('closeDrawer').addEventListener('click', () => {
+        drawer.classList.remove('open');
+      });
+
+      // Payment options
+      document.getElementById('payCard').addEventListener('click', completeOrder);
+      document.getElementById('payCash').addEventListener('click', completeOrder);
+
+      // New order
+      document.getElementById('newOrderBtn').addEventListener('click', () => {
+        cart = {};
+        updateCartUI();
+        document.getElementById('confirmScreen').classList.remove('show');
+      });
+
+
+      /* ---------------------------------------------------------
+         INIT
+         --------------------------------------------------------- */
+      renderGrid(activeCat);
+      updateCartUI();
+
+    })();
+  </script>
+
+</body>
+</html>
