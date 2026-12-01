@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>QuickBite Kiosk</title>
+  <title>Team NCCF</title>
   <script src="https://cdn.tailwindcss.com"></script>
 
   <style>
@@ -12,16 +12,16 @@
        1. DESIGN TOKENS
        ========================================================= */
     :root {
-      --red:         #C0392B;   /* shu-iro (vermilion) */
-      --red-dark:    #8E2418;   /* deep beni */
-      --blue1:       #26355B;   /* ai-iro (indigo) */
-      --blue2:       #141C36;   /* kon (deep navy) */
-      --ink:         #1C1A17;   /* sumi (ink) */
-      --cream:       #F5EEDD;   /* washi (rice paper) */
-      --gold:        #B8975A;   /* kin (muted gold) */
-      --washi-light: #FCF8EE;
-      --line:        #E2D6BA;
-      --matsuba:     #4F6F52;   /* pine green */
+      --red:         #C4472D;   /* shu-iro (muted vermilion) */
+      --red-dark:    #8E2F1B;   /* deep beni */
+      --blue1:       #4A3326;   /* kuri-iro (dark chestnut) */
+      --blue2:       #1E1511;   /* cha-iro (deep umber) */
+      --ink:         #F3E9D6;   /* light text on dark */
+      --cream:       #1F1814;   /* dark screen surface */
+      --gold:        #C9A86A;   /* kin (muted gold) */
+      --washi-light: #2A2019;   /* dark card / panel surface */
+      --line:        #4A3B2E;
+      --matsuba:     #5E8A55;   /* pine green */
       --sakura:      #E8B4B8;
     }
 
@@ -49,7 +49,7 @@
     body {
       font-family: 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif JP', 'Avenir Next',
                    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: #14110e;
+      background: #0F0B08;
       background-image:
         repeating-linear-gradient(90deg, rgba(255, 255, 255, .015) 0 1px, transparent 1px 7px);
       height: 100vh;
@@ -70,11 +70,11 @@
       height: 844px;
       max-height: 96vh;
       max-height: 96dvh;
-      background: #0b0907;
+      background: #070504;
       border-radius: 0;
       padding: 14px 10px;
       box-shadow:
-        0 0 0 2px #3a2f20,
+        0 0 0 2px #3A2B1F,
         0 0 0 3px rgba(184, 151, 90, .55),
         0 30px 60px rgba(0, 0, 0, .6);
       position: relative;
@@ -149,7 +149,7 @@
       font-size: 10.5px;
       font-weight: 700;
       letter-spacing: .04em;
-      color: #6b6354;
+      color: #A8977F;
       line-height: 1.1;
       text-align: center;
       transition: background .15s, color .15s, border-color .15s;
@@ -196,7 +196,7 @@
       box-shadow:
         inset 0 0 0 2px var(--blue2),
         inset 0 0 0 3px rgba(184, 151, 90, .55),
-        0 3px 8px rgba(20, 28, 54, .35);
+        0 3px 8px rgba(0, 0, 0, .5);
       color: #FCF3DF;
       overflow: hidden;
     }
@@ -223,7 +223,7 @@
       align-self: center;
       border-radius: 2px;
       overflow: hidden;
-      background: #eee4cc;
+      background: #3A2D24;
       border: 1px solid var(--gold);
       outline: 1px solid rgba(184, 151, 90, .45);
       outline-offset: 2px;
@@ -296,7 +296,7 @@
       border-top: 3px solid var(--red);
       border-radius: 3px;
       padding: 7px 7px 9px;
-      box-shadow: 0 2px 6px rgba(70, 50, 10, .08);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, .35);
       display: flex;
       flex-direction: column;
       position: relative;
@@ -307,7 +307,7 @@
       aspect-ratio: 1 / 1;
       border-radius: 2px;
       overflow: hidden;
-      background: #eee4cc;
+      background: #3A2D24;
       border: 1px solid var(--line);
       outline: 1px solid rgba(184, 151, 90, .45);
       outline-offset: 2px;
@@ -371,7 +371,7 @@
       padding: 10px 12px calc(14px + env(safe-area-inset-bottom, 0px));
       padding-left: calc(12px + env(safe-area-inset-left, 0px));
       padding-right: calc(12px + env(safe-area-inset-right, 0px));
-      box-shadow: 0 -8px 20px rgba(40, 25, 5, .10);
+      box-shadow: 0 -8px 20px rgba(0, 0, 0, .45);
       z-index: 30;
     }
 
@@ -379,10 +379,10 @@
       width: 30px;
       height: 30px;
       border-radius: 50%;
-      background: var(--ink);
+      background: #0F0B08;
       color: #F5EEDD;
       border: 1px solid var(--gold);
-      box-shadow: 0 0 0 2px var(--ink);
+      box-shadow: 0 0 0 2px #0F0B08;
       font-size: 12px;
       font-weight: 800;
       display: flex;
@@ -415,7 +415,7 @@
       right: 0;
       bottom: 0;
       left: 0;
-      background: rgba(12, 9, 6, .55);
+      background: rgba(0, 0, 0, .65);
       z-index: 40;
       display: flex;
       align-items: flex-end;
@@ -457,7 +457,7 @@
       width: 26px;
       height: 26px;
       border-radius: 3px;
-      background: #EDE3CB;
+      background: #3A2D24;
       border: 1px solid var(--line);
       color: var(--ink);
       font-weight: 800;
@@ -467,7 +467,7 @@
     }
 
     .qty-btn:active {
-      background: #dccfae;
+      background: #4B3B2F;
     }
 
     .pay-option {
@@ -488,7 +488,7 @@
     }
 
     .pay-option:active {
-      background: #f3ead4;
+      background: #3A2D24;
     }
 
 
@@ -498,7 +498,7 @@
     .confirm-screen {
       position: absolute;
       inset: 0;
-      background-color: var(--ink);
+      background-color: #0F0B08;
       background-image:
         radial-gradient(circle at 50% 100%,
           transparent 0 22%,
@@ -598,6 +598,258 @@
         border-radius: 0;
       }
     }
+
+
+    /* =========================================================
+       13. JAPANESE-STYLE ENHANCEMENTS & ANIMATIONS
+       ========================================================= */
+    @keyframes screenIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    @keyframes slideInBanner {
+      from { opacity: 0; transform: translateX(-18px); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    @keyframes sheen {
+      0%       { transform: translateX(-120%) skewX(-20deg); }
+      60%,100% { transform: translateX(320%) skewX(-20deg); }
+    }
+
+    @keyframes popIn {
+      0%   { transform: scale(.4); opacity: 0; }
+      70%  { transform: scale(1.12); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes badgeBump {
+      0%   { transform: scale(1); }
+      40%  { transform: scale(1.3); }
+      100% { transform: scale(1); }
+    }
+
+    .kiosk-screen {
+      animation: screenIn .6s ease both;
+    }
+
+    .scroll-area {
+      scroll-behavior: smooth;
+    }
+
+    /* Sidebar: faint seigaiha (wave) pattern */
+    .sidebar {
+      background-image:
+        radial-gradient(circle at 50% 100%,
+          transparent 0 40%,
+          rgba(184, 151, 90, .16) 41% 45%,
+          transparent 46% 60%,
+          rgba(184, 151, 90, .16) 61% 65%,
+          transparent 66%);
+      background-size: 26px 13px;
+    }
+
+    .tab-btn {
+      transition: background .25s ease, color .25s ease, border-color .25s ease,
+                  transform .2s ease, box-shadow .25s ease;
+    }
+
+    .tab-btn:hover:not(.active) {
+      background: rgba(184, 151, 90, .16);
+      color: var(--ink);
+    }
+
+    .tab-btn:active {
+      transform: scale(.96);
+    }
+
+    .tab-emoji {
+      display: inline-block;
+      transition: transform .25s ease;
+    }
+
+    .tab-btn:hover .tab-emoji,
+    .tab-btn.active .tab-emoji {
+      transform: scale(1.12);
+    }
+
+    /* Section heading: gold hairline underline */
+    .section-label {
+      animation: fadeUp .5s ease both;
+    }
+
+    .section-label::after {
+      content: "";
+      display: block;
+      height: 1px;
+      margin: 7px 0 0 -9px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+
+    /* Featured banner */
+    .featured-banner {
+      animation: slideInBanner .6s cubic-bezier(.22, .9, .36, 1) both;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .featured-banner:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        inset 0 0 0 2px var(--blue2),
+        inset 0 0 0 3px rgba(184, 151, 90, .7),
+        0 8px 16px rgba(0, 0, 0, .5);
+    }
+
+    .featured-badge {
+      overflow: hidden;
+    }
+
+    .featured-badge::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 40%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .35), transparent);
+      animation: sheen 3.2s ease-in-out infinite;
+    }
+
+    .featured-img-slot img {
+      transition: transform .5s ease;
+    }
+
+    .featured-banner:hover .featured-img-slot img {
+      transform: scale(1.06);
+    }
+
+    .featured-add-btn {
+      transition: transform .2s ease, background .2s ease, filter .2s ease;
+    }
+
+    .featured-add-btn:hover {
+      filter: brightness(1.12);
+    }
+
+    .featured-add-btn:active {
+      transform: scale(.96);
+    }
+
+    /* Product cards */
+    .product-card {
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+      animation: fadeUp .5s cubic-bezier(.22, .9, .36, 1) both;
+    }
+
+    .product-card:nth-child(1) { animation-delay: .04s; }
+    .product-card:nth-child(2) { animation-delay: .10s; }
+    .product-card:nth-child(3) { animation-delay: .16s; }
+    .product-card:nth-child(4) { animation-delay: .22s; }
+    .product-card:nth-child(5) { animation-delay: .28s; }
+    .product-card:nth-child(6) { animation-delay: .34s; }
+
+    .product-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, .5);
+    }
+
+    .product-img-wrap img {
+      transition: transform .5s ease;
+    }
+
+    .product-card:hover .product-img-wrap img {
+      transform: scale(1.06);
+    }
+
+    .add-fab {
+      transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+    }
+
+    .add-fab:hover {
+      transform: scale(1.12);
+      background: var(--red-dark);
+    }
+
+    .add-fab:active {
+      transform: scale(.9);
+    }
+
+    /* Bottom bar & buttons */
+    .cart-badge.bump {
+      animation: badgeBump .35s ease;
+    }
+
+    .pay-btn {
+      transition: transform .2s ease, background .2s ease, filter .2s ease;
+    }
+
+    .pay-btn:hover {
+      filter: brightness(1.1);
+    }
+
+    .pay-btn:active {
+      transform: scale(.97);
+    }
+
+    /* Drawer */
+    .drawer {
+      -webkit-backdrop-filter: blur(3px);
+      backdrop-filter: blur(3px);
+    }
+
+    .qty-btn {
+      transition: background .2s ease, transform .15s ease;
+    }
+
+    .qty-btn:active {
+      transform: scale(.9);
+    }
+
+    .pay-option {
+      transition: background .2s ease, transform .15s ease, box-shadow .2s ease;
+    }
+
+    .pay-option:hover {
+      background: #35291F;
+    }
+
+    .pay-option:active {
+      transform: scale(.98);
+    }
+
+    /* Confirmation */
+    .confirm-screen.show .check-circle {
+      animation: popIn .6s cubic-bezier(.22, .9, .36, 1) both;
+    }
+
+    .confirm-screen.show > div:not(.check-circle),
+    .confirm-screen.show #newOrderBtn {
+      animation: fadeUp .5s ease .25s both;
+    }
+
+    .confirm-screen #newOrderBtn {
+      transition: transform .2s ease, filter .2s ease;
+    }
+
+    .confirm-screen #newOrderBtn:active {
+      transform: scale(.97);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
   </style>
 </head>
 
@@ -645,7 +897,7 @@
         <div class="cart-badge" id="cartCount">0</div>
 
         <div class="flex-1 min-w-0">
-          <div class="text-[10px] text-[#8a8068] font-bold leading-none">TOTAL</div>
+          <div class="text-[10px] text-[#B3A58E] font-bold leading-none">TOTAL</div>
           <div class="text-[15px] font-extrabold text-[var(--ink)]" id="cartTotal">₱0.00</div>
         </div>
 
@@ -659,16 +911,16 @@
 
           <div class="flex items-center justify-between px-5 pt-1 pb-3">
             <h2 class="font-extrabold text-[17px] text-[var(--ink)]">Your Order</h2>
-            <button id="closeDrawer" class="text-[#8a8068] text-[22px] leading-none">✕</button>
+            <button id="closeDrawer" class="text-[#B3A58E] text-[22px] leading-none">✕</button>
           </div>
 
           <div class="overflow-y-auto px-5" id="cartItems" style="max-height:38vh;"></div>
 
-          <div class="px-5 pt-3 border-t border-[#eee2cf] mt-2">
-            <div class="flex justify-between text-[13px] text-[#6b6354] font-semibold mb-1">
+          <div class="px-5 pt-3 border-t border-[#4A3B2F] mt-2">
+            <div class="flex justify-between text-[13px] text-[#BDAE97] font-semibold mb-1">
               <span>Subtotal</span><span id="subtotalVal">₱0.00</span>
             </div>
-            <div class="flex justify-between text-[13px] text-[#6b6354] font-semibold mb-2">
+            <div class="flex justify-between text-[13px] text-[#BDAE97] font-semibold mb-2">
               <span>Tax (8%)</span><span id="taxVal">₱0.00</span>
             </div>
             <div class="flex justify-between text-[17px] font-extrabold text-[var(--ink)] mb-4">
@@ -768,7 +1020,7 @@
         grid.innerHTML = "";
 
         if (ids.length === 0) {
-          grid.innerHTML = `<div class="col-span-3 text-center text-[#8a8068] text-[13px] py-10">No items in this category yet.</div>`;
+          grid.innerHTML = `<div class="col-span-3 text-center text-[#B3A58E] text-[13px] py-10">No items in this category yet.</div>`;
           return;
         }
 
@@ -781,7 +1033,7 @@
               <img src="./${id}.jpg" alt="${item.name}">
             </div>
             <div class="text-[11px] font-extrabold text-[var(--ink)] leading-tight mt-1.5 line-clamp-2">${item.name}</div>
-            ${item.desc ? `<div class="text-[9.5px] text-[#8a8068] leading-snug mt-0.5 mb-1">${item.desc}</div>` : ''}
+            ${item.desc ? `<div class="text-[9.5px] text-[#B3A58E] leading-snug mt-0.5 mb-1">${item.desc}</div>` : ''}
             <div class="text-[12px] font-extrabold text-[var(--ink)] mt-auto">${money(item.price)}</div>
             <div class="add-fab" data-add="${id}">+</div>
           `;
@@ -794,18 +1046,18 @@
         const entries = cartEntries();
 
         if (entries.length === 0) {
-          wrap.innerHTML = `<div class="text-center text-[#8a8068] text-[13px] py-8">Your cart is empty.</div>`;
+          wrap.innerHTML = `<div class="text-center text-[#B3A58E] text-[13px] py-8">Your cart is empty.</div>`;
           return;
         }
 
         wrap.innerHTML = entries.map(e => `
-          <div class="flex items-center gap-3 py-2.5 border-b border-[#f0e8d6]">
-            <div class="w-12 h-12 rounded-xl overflow-hidden flex-shrink-0 bg-[#f1ebdc]">
+          <div class="flex items-center gap-3 py-2.5 border-b border-[#3F3226]">
+            <div class="w-12 h-12 rounded-xl overflow-hidden flex-shrink-0 bg-[#3A2D24]">
               <img src="./${e.id}.jpg" class="w-full h-full object-cover">
             </div>
             <div class="flex-1 min-w-0">
               <div class="text-[12.5px] font-extrabold text-[var(--ink)] leading-tight">${e.item.name}</div>
-              <div class="text-[11.5px] text-[#8a8068] font-semibold">${money(e.item.price)}</div>
+              <div class="text-[11.5px] text-[#B3A58E] font-semibold">${money(e.item.price)}</div>
             </div>
             <div class="flex items-center gap-2">
               <div class="qty-btn" data-dec="${e.id}">−</div>
@@ -819,6 +1071,8 @@
       function updateCartUI() {
         const { count, subtotal, tax, grand } = totals();
         document.getElementById('cartCount').textContent   = count;
+        const badge = document.getElementById('cartCount');
+        badge.classList.remove('bump'); void badge.offsetWidth; badge.classList.add('bump');
         document.getElementById('cartTotal').textContent   = money(grand);
         document.getElementById('subtotalVal').textContent = money(subtotal);
         document.getElementById('taxVal').textContent      = money(tax);
