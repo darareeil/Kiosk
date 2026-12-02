@@ -943,7 +943,7 @@
               <span>Subtotal</span><span id="subtotalVal">₱0.00</span>
             </div>
             <div class="flex justify-between text-[13px] text-[#BDAE97] font-semibold mb-2">
-              <span>Tax (8%)</span><span id="taxVal">₱0.00</span>
+              <span>Delivery Fee</span><span id="deliveryVal">₱0.00</span>
             </div>
             <div class="flex justify-between text-[17px] font-extrabold text-[var(--ink)] mb-4">
               <span>Grand Total</span><span id="grandVal">₱0.00</span>
@@ -1027,9 +1027,9 @@
         const entries  = cartEntries();
         const count    = entries.reduce((s, e) => s + e.qty, 0);
         const subtotal = entries.reduce((s, e) => s + e.qty * e.item.price, 0);
-        const tax      = subtotal * 0.08;
-        const grand    = subtotal + tax;
-        return { count, subtotal, tax, grand };
+        const delivery = count > 0 ? 15 : 0;
+        const grand    = subtotal + delivery;
+        return { count, subtotal, delivery, grand };
       }
 
 
@@ -1091,13 +1091,13 @@
       }
 
       function updateCartUI() {
-        const { count, subtotal, tax, grand } = totals();
+        const { count, subtotal, delivery, grand } = totals();
         document.getElementById('cartCount').textContent   = count;
         const badge = document.getElementById('cartCount');
         badge.classList.remove('bump'); void badge.offsetWidth; badge.classList.add('bump');
         document.getElementById('cartTotal').textContent   = money(grand);
         document.getElementById('subtotalVal').textContent = money(subtotal);
-        document.getElementById('taxVal').textContent      = money(tax);
+        document.getElementById('deliveryVal').textContent = money(delivery);
         document.getElementById('grandVal').textContent    = money(grand);
         renderCartItems();
       }
